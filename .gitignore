@@ -1,0 +1,50 @@
+# Local or separately licensed data and derived exports
+/data/
+/data\ /
+/database/
+/results/
+/exports/
+/runs/
+/sql\ /
+/reports\ /
+/recovery/
+/audit_screenshots/
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.zip
+*.tar.gz
+
+# Local environments, app credentials and editor artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.DS_Store
+.vscode/
+.idea/
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
+
+# Generated datasets, database journals and notebook scratch files
+*.csv
+*.tsv
+*.sqlite-*
+*.sqlite3-*
+.ipynb_checkpoints/
+Thumbs.db
+*.swp
+*.tmp
+*.log
+
+# Local secret files and key material
+secrets.toml
+secrets.json
+credentials.json
+*.pem
+*.key

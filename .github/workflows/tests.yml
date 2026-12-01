@@ -1,0 +1,54 @@
+name: Smart Basket checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reconcile:
+    name: Python ${{ matrix.python }} · ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.13'
+          - os: macos-latest
+            python: '3.15'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: 'false'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            constraints.txt
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+      - name: Download and verify the public Olist snapshot
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --max-time 180 \
+            'https://www.kaggle.com/api/v1/datasets/download/olistbr/brazilian-ecommerce' \
+            --output "$RUNNER_TEMP/olist.zip"
+          python -m src.prepare_data "$RUNNER_TEMP/olist.zip"
+      - name: Run regression and SQLite reconciliation
+        run: |
+          python -m unittest discover -s tests -v
+          python -m src.load_data --output "$RUNNER_TEMP/smart-basket.db"
+          python -m src.validate_research --database "$RUNNER_TEMP/smart-basket.db" \
+            --output "$RUNNER_TEMP/validation.json"
+          python -m src.export_results --database "$RUNNER_TEMP/smart-basket.db" \
+            --output-dir "$RUNNER_TEMP/smart-basket-exports"

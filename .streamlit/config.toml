@@ -1,0 +1,13 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#175BCC"
+backgroundColor = "#F4F6FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#17243A"
+borderColor = "#D5DEEB"
+dataframeHeaderBackgroundColor = "#EBF0F8"
+showWidgetBorder = true
+font = "sans-serif"

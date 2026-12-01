@@ -1,0 +1,313 @@
+[
+  {
+    "file": "01_total_orders.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 1,
+    "trace": "historical statement"
+  },
+  {
+    "file": "02_database_tables.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 6,
+    "trace": "historical statement"
+  },
+  {
+    "file": "03_orders_sample.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 20,
+    "trace": "historical statement"
+  },
+  {
+    "file": "04_delivered_orders.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 27,
+    "trace": "historical statement"
+  },
+  {
+    "file": "05_order_status_distribution.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 34,
+    "trace": "historical statement"
+  },
+  {
+    "file": "06_cancellation_rate.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 42,
+    "trace": "historical statement"
+  },
+  {
+    "file": "07_delivery_rate.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 55,
+    "trace": "historical statement"
+  },
+  {
+    "file": "08_problem_orders.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 68,
+    "trace": "historical statement"
+  },
+  {
+    "file": "09_problem_orders_by_status.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 90,
+    "trace": "historical statement"
+  },
+  {
+    "file": "10_problem_status_percentage.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 103,
+    "trace": "historical statement"
+  },
+  {
+    "file": "11_monthly_orders.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 115,
+    "trace": "historical statement"
+  },
+  {
+    "file": "12_monthly_orders_lag.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 125,
+    "trace": "historical statement",
+    "corrected_query": "historical_monthly_growth_corrected"
+  },
+  {
+    "file": "13_orders_with_lag.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 147,
+    "trace": "historical statement",
+    "corrected_query": "historical_monthly_growth_corrected"
+  },
+  {
+    "file": "14_september_daily_orders.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 182,
+    "trace": "historical statement"
+  },
+  {
+    "file": "15_september_order_status_distribution.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 195,
+    "trace": "historical statement"
+  },
+  {
+    "file": "16_monthly_oredr_statuses_end_period.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 208,
+    "trace": "historical statement"
+  },
+  {
+    "file": "17_monthly_order_status_end_period.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 224,
+    "trace": "historical statement"
+  },
+  {
+    "file": "18_monthly_orders_full_period_check.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 237,
+    "trace": "historical statement"
+  },
+  {
+    "file": "19_order_date_range.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 175,
+    "trace": "historical statement"
+  },
+  {
+    "file": "20_order_statuses_analysis_period.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 267,
+    "trace": "historical statement"
+  },
+  {
+    "file": "21_cancellation_rate_analysis-period.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 280,
+    "trace": "historical statement"
+  },
+  {
+    "file": "22_problem_orders_analysis_period.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 303,
+    "trace": "historical statement"
+  },
+  {
+    "file": "23_monthly_problem_rate_analysis_period.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 317,
+    "trace": "historical statement"
+  },
+  {
+    "file": "24_order_items_schema.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 354,
+    "trace": "historical statement"
+  },
+  {
+    "file": "25_total_items_by_order.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 356,
+    "trace": "historical statement"
+  },
+  {
+    "file": "26_total_items_vs_unique_products.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 366,
+    "trace": "historical statement"
+  },
+  {
+    "file": "27_multi_product_orders.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 377,
+    "trace": "historical statement"
+  },
+  {
+    "file": "28_basket_distribution_unique_products.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 396,
+    "trace": "historical statement"
+  },
+  {
+    "file": "29_basket_distribution_percentage.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 422,
+    "trace": "historical statement"
+  },
+  {
+    "file": "30_basket_items_per_order.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 450,
+    "trace": "historical statement"
+  },
+  {
+    "file": "31_product_pairs.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 458,
+    "trace": "historical statement",
+    "corrected_query": "historical_pair_frequency_corrected"
+  },
+  {
+    "file": "32_Product_pair_frequency.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 467,
+    "trace": "historical statement",
+    "corrected_query": "historical_pair_frequency_corrected"
+  },
+  {
+    "file": "33_Product_pair_support.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 481,
+    "trace": "historical statement"
+  },
+  {
+    "file": "34_product _pair_confidence.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 521,
+    "trace": "historical statement"
+  },
+  {
+    "file": "35_product_pair_lift.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 583,
+    "trace": "historical statement"
+  },
+  {
+    "file": "36_product_pairs_filtered_lift.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 709,
+    "trace": "historical statement"
+  },
+  {
+    "file": "37_product_pair_frequency_distribution.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 773,
+    "trace": "historical statement"
+  },
+  {
+    "file": "38_product_pair_threshold_analysis.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 826,
+    "trace": "historical statement"
+  },
+  {
+    "file": "39_basket_size_distribution.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 883,
+    "trace": "historical statement"
+  },
+  {
+    "file": "40_category_pair_frequency.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 908,
+    "trace": "historical statement"
+  },
+  {
+    "file": "41_category_association_metrics.csv",
+    "sql": "sql/dashboard_validation.sql",
+    "query": "category_associations",
+    "filter": "all rows",
+    "rounding": {
+      "support_times_100": 4,
+      "confidence_times_100": 2,
+      "lift": 3
+    },
+    "trace": "reconstructed against archived values"
+  },
+  {
+    "file": "43_category_pairs_by_frequency.csv",
+    "sql": "sql/dashboard_validation.sql",
+    "query": "category_associations",
+    "filter": "pair_count >= 5",
+    "rounding": {
+      "support_times_100": 4,
+      "confidence_times_100": 2,
+      "lift": 3
+    },
+    "trace": "reconstructed against archived values"
+  },
+  {
+    "file": "44_category_cross_selling_candidates.csv",
+    "sql": "sql/dashboard_validation.sql",
+    "query": "category_associations",
+    "filter": "pair_count >= 5 AND lift > 1",
+    "rounding": {
+      "support_times_100": 4,
+      "confidence_times_100": 2,
+      "lift": 3
+    },
+    "trace": "reconstructed against archived values"
+  },
+  {
+    "file": "45_category_association_threshold_10.csv",
+    "sql": "sql/dashboard_validation.sql",
+    "query": "category_associations",
+    "filter": "pair_count >= 10 AND lift > 1",
+    "rounding": {
+      "support_times_100": 4,
+      "confidence_times_100": 2,
+      "lift": 3
+    },
+    "trace": "reconstructed against archived values"
+  },
+  {
+    "file": "46_category_threshold_comparison.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 945,
+    "trace": "historical statement",
+    "corrected_query": "category_thresholds"
+  },
+  {
+    "file": "47_basket_metrics_validation.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 1063,
+    "trace": "historical statement"
+  },
+  {
+    "file": "49_final_business_insights.csv",
+    "sql": "sql/dbeaver/historical_eda.sql",
+    "line": 1219,
+    "trace": "historical statement"
+  }
+]
