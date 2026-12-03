@@ -73,6 +73,10 @@ Use new output paths for repeat runs. The validation report records any skipped 
 
 [Release verification and remaining limitations](docs/RELEASE_CHECKS.md) · [Change history](CHANGELOG.md)
 
+## Portfolio demo
+
+For a standalone English preview using a bundled aggregate snapshot, see the [Streamlit demo instructions](demo/README.md).
+
 ## Data attribution
 
 **Brazilian E-Commerce Public Dataset by Olist**, distributed through Kaggle under **CC BY-NC-SA 4.0**. The project transforms the data into aggregate metrics and analytical views. The dashboard screenshots show aggregate results and carry the same data attribution and terms. The repository excludes the raw files, SQLite database, and detailed generated extracts. The data license is separate from the project code. A code license has yet to be selected by the owner. [Olist data card](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)

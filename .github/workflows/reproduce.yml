@@ -57,3 +57,9 @@ jobs:
             --output-dir "$RUNNER_TEMP/smart-basket-repeat-exports"
           diff -r "$RUNNER_TEMP/smart-basket-exports" "$RUNNER_TEMP/smart-basket-repeat-exports"
           echo "CSV files and their SQL lineage manifest are byte-identical across two builds."
+      - name: Reconcile the public demo with canonical SQL
+        run: |
+          python -m src.build_demo --database "$RUNNER_TEMP/smart-basket.db" \
+            --output "$RUNNER_TEMP/demo.json"
+          cmp demo/data.json "$RUNNER_TEMP/demo.json"
+          echo "The bundled public demo matches the canonical SQL output."
