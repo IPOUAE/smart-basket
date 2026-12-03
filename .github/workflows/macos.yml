@@ -1,0 +1,13 @@
+name: Smart Basket macOS compatibility
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    uses: ./.github/workflows/reproduce.yml
+    with:
+      runner: macos-latest
+      python: '3.15'
