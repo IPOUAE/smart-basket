@@ -37,9 +37,11 @@ def demand_view(snapshot):
     value = f"{peak[field]:,}" if field == "orders" else brl(int(peak["merchandise_cents"]))
     st.write(f"The highest month for {choice.lower()} was **{peak['month']}** ({value}).")
     chart = alt.Chart(frame).mark_line(color=BLUE, point=True).encode(
-        x=alt.X("month:O", title="Purchase month", axis=alt.Axis(labelOverlap="greedy", labelAngle=-45)),
+        x=alt.X("month:T", title="Purchase month",
+                axis=alt.Axis(format="%b %y", tickCount=5, labelBound=True, labelOverlap="greedy"),
+                scale=alt.Scale(type="utc")),
         y=alt.Y(f"{field}:Q", title=choice),
-        tooltip=[alt.Tooltip("month:O", title="Month"), alt.Tooltip(f"{field}:Q", title=choice, format=format_spec)],
+        tooltip=[alt.Tooltip("month:T", title="Month", format="%Y-%m", timeUnit="utcyearmonth"), alt.Tooltip(f"{field}:Q", title=choice, format=format_spec)],
     ).properties(height=250, description=f"Monthly {choice.lower()}. Exact values are in the table below.")
     st.altair_chart(chart, width="stretch")
     st.caption("Orders include all statuses. Merchandise value sums delivered item prices and excludes freight and payments.")
@@ -124,7 +126,7 @@ def main():
         "Basket composition": basket_view,
         "Delivery reviews": reviews_view,
     }
-    selection = st.selectbox("Analysis view", tuple(views))
+    selection = st.radio("Analysis view", tuple(views), horizontal=True)
     views[selection](snapshot)
     st.divider()
     st.caption("Source · Brazilian E-Commerce Public Dataset by Olist on Kaggle. "
