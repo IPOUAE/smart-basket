@@ -75,8 +75,17 @@ def make_findings(data):
     post = phases.loc[phases["review_phase"].eq(REVIEW_PHASES[1])].set_index("timing")
     if {"Late", "On time or early"}.issubset(post.index) and post.loc[["Late", "On time or early"], "reviews"].gt(0).all():
         late, on_time = post.loc["Late"], post.loc["On time or early"]
+        # Compare exact fractions, even when the displayed percentages round to the same value.
+        late_cross = int(late["low_reviews"]) * int(on_time["reviews"])
+        on_time_cross = int(on_time["low_reviews"]) * int(late["reviews"])
+        if late_cross > on_time_cross:
+            title = tr("Low scores were more common at or after receipt for late orders")
+        elif late_cross < on_time_cross:
+            title = tr("Low scores were more common at or after receipt for orders on time or early")
+        else:
+            title = tr("Low-score shares were equal at or after receipt")
         findings.append(
-            Finding(TOPICS[4], tr("Low scores were more common after receipt for late orders"),
+            Finding(TOPICS[4], title,
                     tr("At or after receipt: {late_low:,}/{late_total:,} ({late_share:.2%}) for late orders and "
                        "{on_low:,}/{on_total:,} ({on_share:.2%}) for orders on time or early.",
                        late_low=int(late["low_reviews"]), late_total=int(late["reviews"]), late_share=late["low_share"],

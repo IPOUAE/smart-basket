@@ -1,5 +1,6 @@
 from pathlib import Path
 from string import Formatter
+from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import patch
 import ast
@@ -187,6 +188,36 @@ class DashboardTests(TestCase):
             at.run()
             self.assertFalse(at.exception)
             self.assertIn("Не удалось загрузить данные", at.error[0].value)
+
+    def test_review_finding_compares_observed_shares(self):
+        view = importlib.import_module("research_views")
+        review_phase = importlib.import_module("basket_data").REVIEW_PHASES[1]
+        cases = (
+            ([1, 2], [1, 5, 5], "Low scores were more common at or after receipt for late orders"),
+            ([1, 5, 5], [1, 2], "Low scores were more common at or after receipt for orders on time or early"),
+            ([1, 5], [1, 2, 4, 5], "Low-score shares were equal at or after receipt"),
+            ([None], [1], None),
+            ([1], [None], None),
+            ([], [1], None),
+            ([1], [], None),
+            ([], [], None),
+        )
+        for late, on_time, expected in cases:
+            with self.subTest(late=late, on_time=on_time):
+                rows = [
+                    (timing, review_phase, score, score in (1, 2))
+                    for timing, scores in (("Late", late), ("On time or early", on_time))
+                    for score in scores
+                ]
+                experience = pd.DataFrame(rows, columns=["timing", "review_phase", "review_score", "low_review"])
+                experience["order_id"] = range(len(experience))
+                data = SimpleNamespace(
+                    monthly=pd.DataFrame({"month": [pd.Timestamp("2017-01-01")], "orders": [len(rows)]}),
+                    categories=pd.DataFrame(), baskets=pd.DataFrame(),
+                    temporal_rules=pd.DataFrame(), experience=experience,
+                )
+                findings = [finding for finding in view.make_findings(data) if finding.topic == "Delivery & reviews"]
+                self.assertEqual([expected] if expected else [], [finding.title for finding in findings])
 
     def test_delivery_chart_geometry_and_values_in_both_languages(self):
         at = self.app
