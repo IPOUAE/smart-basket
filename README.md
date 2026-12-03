@@ -1,12 +1,19 @@
 # Smart Basket | E-commerce decision analytics
 
-Smart Basket is a reproducible analysis of **99,092 Brazilian marketplace orders**. It follows orders from demand and merchandise value through buyer retention, basket composition, and delivery experience. The interactive dashboard supports English and Russian.
+[![Ubuntu checks on main](https://github.com/IPOUAE/smart-basket/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/IPOUAE/smart-basket/actions/workflows/tests.yml)
 
-## The business question
+**Data analytics case study** · 99,092 Brazilian marketplace orders · January 2017–August 2018
 
-Where should a marketplace team spend its next cycle of analytical or experimental effort? The project evaluates whether buyers return, whether common item combinations suggest a cross-sell test, and how the timing of customer reviews affects the interpretation of delivery performance. The output is a set of measurable findings and hypotheses for future experiments.
 
-![Smart Basket overview showing order KPIs and evidence cards](docs/screenshots/overview-en.png)
+**Stack** · SQL (SQLite and DBeaver), Python and pandas, Streamlit and Altair
+
+Where should a marketplace team investigate retention, cross-sell opportunities, and delivery experience? Smart Basket takes nine verified Olist files through typed SQLite, SQL and Python reconciliation, and a bilingual dashboard.
+
+- **Repeat purchasing** · 2,789 of 93,104 eligible buyers made at least two purchases in the window (3.00%).
+- **Basket validation** · 3,188 of 96,211 delivered itemized baskets contained multiple distinct products (3.31%). One of two candidate rules passed the retrospective screen, with four shared orders.
+- **Delivery experience** · Late deliveries had a higher low-score share among buyers who responded at or after receipt. Review timing and response coverage limit the comparison.
+
+[Dashboard screenshots](#dashboard-preview) · [SQL in DBeaver](sql/dbeaver/analysis.sql) · [Methods and limitations](docs/methodology.md) · [Reproduce the analysis](#reproduce-the-analysis)
 
 ## Findings and decisions
 
@@ -17,6 +24,10 @@ Where should a marketplace team spend its next cycle of analytical or experiment
 | How often did customers return? | **2,789 of 93,104** buyers with delivered orders and item lines made at least two eligible purchases during the window (**3.00%**). | Compare cohorts at the same observed month offset. Buyers entering near the cutoff have less follow-up. |
 | Is the basket large enough for cross-selling? | **3,188 of 96,211** eligible delivered baskets contained more than one distinct product (**3.31%**). One of two rules from 2017 passed the retrospective holdout screen, with four shared orders. | Validate eligible traffic, inventory, and product compatibility before sizing a randomized test. The category rule's holdout lift was below 1. |
 | How should the delivery-review gap be read? | Among buyers responding at or after receipt, low scores occurred for **371 of 1,907** late deliveries (**19.45%**) and **8,217 of 89,005** on-time or early deliveries (**9.23%**). | Inspect review timing and response coverage alongside the score. The comparison is observational and does not estimate the effect of delivery delays or alerts. |
+
+## Dashboard preview
+
+![Smart Basket overview showing order KPIs and evidence cards](docs/screenshots/overview-en.png)
 
 [Sales and categories](docs/screenshots/sales-en.png) · [Customer retention heatmap](docs/screenshots/cohorts-en.png) · [Delivery and review analysis](docs/screenshots/reviews-en.png) · [Basket ranking on mobile](docs/screenshots/basket-ru-mobile.png)
 
@@ -69,7 +80,7 @@ Use new output paths for repeat runs. The validation report records any skipped 
 | [sql/](sql/) | Canonical queries, a generated DBeaver script, and archived exploration |
 | [tests/](tests/) | Statistical, reconciliation, and dashboard regression tests |
 | [docs/](docs/) | Methodology, historical lineage, screenshots, and release evidence |
-| [.github/workflows/tests.yml](.github/workflows/tests.yml) | Local-equivalent checks configured for GitHub Actions |
+| [.github/workflows/tests.yml](.github/workflows/tests.yml) | Full Ubuntu regression, reconciliation, and reproducibility checks. [Optional macOS compatibility](.github/workflows/macos.yml) |
 
 [Release verification and remaining limitations](docs/RELEASE_CHECKS.md) · [Change history](CHANGELOG.md)
 
