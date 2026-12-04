@@ -4,7 +4,6 @@
 
 **Data analytics case study** · 99,092 Brazilian marketplace orders · January 2017–August 2018
 
-
 **Stack** · SQL (SQLite and DBeaver), Python and pandas, Streamlit and Altair
 
 Where should a marketplace team investigate retention, cross-sell opportunities, and delivery experience? Smart Basket takes nine verified Olist files through typed SQLite, SQL and Python reconciliation, and a bilingual dashboard.
@@ -13,7 +12,7 @@ Where should a marketplace team investigate retention, cross-sell opportunities,
 - **Basket validation** · 3,188 of 96,211 delivered itemized baskets contained multiple distinct products (3.31%). One of two candidate rules passed the retrospective screen, with four shared orders.
 - **Delivery experience** · Late deliveries had a higher low-score share among buyers who responded at or after receipt. Review timing and response coverage limit the comparison.
 
-[Dashboard screenshots](#dashboard-preview) · [SQL in DBeaver](sql/dbeaver/analysis.sql) · [Methods and limitations](docs/methodology.md) · [Reproduce the analysis](#reproduce-the-analysis)
+[Run the interactive demo locally](demo/README.md) · [Dashboard screenshots](#dashboard-preview) · [SQL in DBeaver](sql/dbeaver/analysis.sql) · [Methods and limitations](docs/methodology.md) · [Reproduce the analysis](#reproduce-the-analysis)
 
 ## Findings and decisions
 
@@ -35,7 +34,7 @@ Where should a marketplace team investigate retention, cross-sell opportunities,
 
 - **SQLite and DBeaver** handle typed ingestion, data-quality checks, and SQL reconciliation. Named queries use CTEs, window functions, order-grain aggregations, and explicit time bounds. The analysis period is January 2017 through August 2018, based on purchase date.
 - **Python and pandas** verify nine input files against fixed SHA-256 values, separate order and item grain, and calculate merchandise value in integer BRL cents. Customer cohorts use the first observed eligible purchase and distinguish an unobserved follow-up month from zero retention.
-- **Association rules** use support, directional confidence, and lift. Candidates are selected on 2017 orders and assessed on January–August 2018 orders. Wilson intervals describe uncertainty, and Fisher tests with Holm correction account for testing multiple frozen rules. Earlier exploration used the historical extract, so the holdout should be confirmed on fresh data.
+- **Association rules** use support, directional confidence, and lift. Candidates are selected on 2017 orders and assessed on January–August 2018 orders. Wilson intervals describe uncertainty in directional confidence. Lift and the change in confidence are point estimates. Fisher tests with Holm correction account for testing multiple frozen rules. Earlier exploration used the historical extract, so the holdout should be confirmed on fresh data.
 - **Streamlit and Altair** present six views covering orders, sales, cohorts, baskets, recommendations, and evidence. The review view separates responses before receipt from those at or after receipt, with phase-specific denominators and coverage.
 
 [Full methodology and formulas](docs/methodology.md) · [DBeaver walkthrough](docs/dbeaver.md) · [Historical export lineage](docs/historical_exports.json)
